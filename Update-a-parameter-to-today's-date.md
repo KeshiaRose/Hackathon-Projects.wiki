@@ -1,3 +1,3 @@
-API: Webhooks\
-Difficulty: ⚫⚪⚪⚪\
-Requirements: Text editor, 
+API: Extensions API\
+Difficulty: ⚫⚫⚪⚪\
+Requirements: Text editor, Web hosting or local web server
