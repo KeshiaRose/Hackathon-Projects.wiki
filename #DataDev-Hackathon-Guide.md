@@ -2,5 +2,5 @@ Welcome to the #DataDev Hackathon Guide, a place to find tools to help you get s
 
 ### Text me when an extract refresh fails
 API: Webhooks\
-Difficulty: ⚫⚪⚪
+Difficulty: ⚫⚪⚪\
 Requirements: IFTTT Account (Free), Mobile phone
