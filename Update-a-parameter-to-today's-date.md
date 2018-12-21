@@ -10,7 +10,7 @@ In this mini project, we will be utilizing Glitch as our text editor and hosting
 2. To keep your project and make all your projects easy to find later click "Sign In" to create an account.
 3. Click on the "Show live" link at the top to go to your project page.
 4. Copy the URL on that page, it should look something like: `https://lead-sofa.glitch.me/`.
-5. Download this empty [manifest file](https://raw.githubusercontent.com/KeshiaRose/Hackathon-Projects/master/ParameterDate/MyAwesomeExtension.trex). Open it in a text editor like Visual Studio Code or Notepad. Change "YOUR URL HERE" to the URL you copied in the last step and save.
+5. Download this empty [manifest file]( https://keshiarose.github.io/Hackathon-Projects/ParameterDate/MyAwesomeExtension.trex). Open it in a text editor like Visual Studio Code or Notepad. Change "YOUR URL HERE" to the URL you copied in the last step and save.
 
 ### Start Desktop in debug mode
 ###### Windows
