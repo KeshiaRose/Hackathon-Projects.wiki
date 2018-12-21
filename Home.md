@@ -4,3 +4,8 @@ Welcome to the #DataDev Hackathon Guide, a place to find tools to help you get s
 API: Webhooks\
 Difficulty: ⚫⚪⚪⚪\
 Requirements: IFTTT Account (Free), Mobile phone
+
+### [Update a parameter to today's date](https://github.com/KeshiaRose/Hackathon-Projects/wiki/Update-a-parameter-to-today's-date)
+API: Extensions API\
+Difficulty: ⚫⚫⚪⚪\
+Requirements: Text editor, Web hosting or local web server
