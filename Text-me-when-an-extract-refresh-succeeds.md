@@ -1,5 +1,5 @@
 API: Webhooks\
-Difficulty: ⚫⚪⚪\
+Difficulty: ⚪⚪⚪\
 Requirements: IFTTT Account (Free), Mobile phone
 
 This mini project will show you how to set up a webhook that triggers when an extract refresh fails and sends you a text. Webhooks are a way for services to be notified of events that happen in Tableau Server/Online. This example will show you the basics of getting a simple integration set up.
