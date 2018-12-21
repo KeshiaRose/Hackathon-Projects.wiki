@@ -26,6 +26,6 @@ This mini project will show you how to set up a webhook that triggers when an ex
 ### Set up the webhook in Tableau Server/Online
 ----Coming soon----
 
-Challenge exercises:
+### Challenge exercises:
 1. Change the output method.
 2. Add values to the text message.
