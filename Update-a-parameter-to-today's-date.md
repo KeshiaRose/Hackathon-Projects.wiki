@@ -7,10 +7,10 @@ This mini project will show you how to set up an extension that will automatical
 ### Set up your environment
 In this mini project, we will be utilizing Glitch as our text editor and hosting service.
 1. Go to [glitch.com](https://glitch.com/) and click "New Project" and choose "hello-webpage".
-2. If you want to make all your projects easy to find later click "Sign In" to create an account.
+2. To keep your project and make all your projects easy to find later click "Sign In" to create an account.
 3. Click on the "Show live" link at the top to go to your project page.
-4. Copy the url on that page, it should look something like: `https://lead-sofa.glitch.me/`.
-# 5. Download this empty [manifest file](). Open it in a text editor like Visual Studio Code or Notepad. Change "YOUR URL HERE" to the url you copied in the last step and save.
+4. Copy the URL on that page, it should look something like: `https://lead-sofa.glitch.me/`.
+# 5. Download this empty [manifest file](). Open it in a text editor like Visual Studio Code or Notepad. Change "YOUR URL HERE" to the URL you copied in the last step and save.
 
 ### Start Desktop in debug mode
 ###### Windows
@@ -31,7 +31,7 @@ open /Applications/Tableau\ Desktop\ <version>.app --args --remote-debugging-por
 3. In your browser, go to the [debugging homepage](http://localhost:8696). (If you are using Desktop 2018.3 or lower please see instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging.
 
 ### Start coding!
-1. In the `<head>` of your index.html file add a reference to the Tableau Extensions API library:
+1. In the `<head>` of your index.html file add a line to reference the Tableau Extensions API library:
 ```
 <script src="https://raw.githubusercontent.com/tableau/extensions-api/master/lib/tableau-extensions-1.latest.js" defer></script>
 ```
