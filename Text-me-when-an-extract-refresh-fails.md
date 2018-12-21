@@ -15,5 +15,13 @@ This mini project will show you how to set up a webhook that triggers when an ex
 8. Edit the message that is being sent and click "Create action"
 9. Click Finish
 
+### Test the IFTTT setup
+1. Go to your "MY Applets" page and click on the Services tab
+2. Click on Webhooks.
+3. Click on Settings.
+4. Find the URL on the page and go there. It should look something like `https://maker.ifttt.com/use/<key>`.
+5. Under "Make a POST or GET web request to:" edit the {event} to what you named your event above.
+6. Click "Test It" and you should get a text!
+
 ### Set up the webhook in Tableau Server/Online
 
