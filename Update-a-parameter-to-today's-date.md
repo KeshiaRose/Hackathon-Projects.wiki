@@ -33,6 +33,6 @@ open /Applications/Tableau\ Desktop\ <version>.app --args --remote-debugging-por
 ### Start coding!
 1. In the `<head>` of your index.html file add a line to reference the Tableau Extensions API library:
 ```
-<script src="https://raw.githubusercontent.com/tableau/extensions-api/master/lib/tableau-extensions-1.latest.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/tableau/extensions-api/lib/tableau-extensions-1.latest.js"></script>
 ```
 2. 
