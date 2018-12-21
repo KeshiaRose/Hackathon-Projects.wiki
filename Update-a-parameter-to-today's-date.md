@@ -20,7 +20,7 @@ In this mini project, we will be utilizing Glitch as our text editor and hosting
 ```
 "C:\Program Files\Tableau\Tableau <version>\bin\tableau.exe" --remote-debugging-port=8696
 ```
-4. In your browser, go to the [debugging homepage](http://localhost:8696). (If you are using Desktop 2018.3 or lower please see instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the chromium browser for debugging.
+4. In your browser, go to the [debugging homepage](http://localhost:8696). (If you are using Desktop 2018.3 or lower please see instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging.
 
 ###### Mac
 1. Open a Terminal window.
@@ -28,4 +28,11 @@ In this mini project, we will be utilizing Glitch as our text editor and hosting
 ```
 open /Applications/Tableau\ Desktop\ <version>.app --args --remote-debugging-port=8696
 ```
-3. In your browser, go to the [debugging homepage](http://localhost:8696). (If you are using Desktop 2018.3 or lower please see instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the chromium browser for debugging.
+3. In your browser, go to the [debugging homepage](http://localhost:8696). (If you are using Desktop 2018.3 or lower please see instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging.
+
+### Start coding!
+1. In the `<head>` of your index.html file add a reference to the Tableau Extensions API library:
+```
+<script src="https://raw.githubusercontent.com/tableau/extensions-api/master/lib/tableau-extensions-1.latest.js" defer></script>
+```
+2. 
