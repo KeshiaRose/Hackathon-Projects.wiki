@@ -24,4 +24,8 @@ This mini project will show you how to set up a webhook that triggers when an ex
 6. Click "Test It" and you should get a text!
 
 ### Set up the webhook in Tableau Server/Online
+----Coming soon----
 
+Challenge exercises:
+1. Change the output method.
+2. Add values to the text message.
