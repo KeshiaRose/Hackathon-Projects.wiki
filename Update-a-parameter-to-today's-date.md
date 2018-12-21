@@ -35,4 +35,11 @@ open /Applications/Tableau\ Desktop\ <version>.app --args --remote-debugging-por
 ```
 <script src="https://cdn.jsdelivr.net/gh/tableau/extensions-api/lib/tableau-extensions-1.latest.js"></script>
 ```
-2. 
+2. Delete the contents inside the <body> and </body> tags and replace it with this cute calendar emoji: 📅.
+3. Move to the script.js file on the left and delete all of its contents.
+4. The first step of any extension is to initialize. Add the following code to start the initialization:
+```
+tableau.extensions.initializeAsync().then(() => {
+    console.log('hey there');
+});
+```
