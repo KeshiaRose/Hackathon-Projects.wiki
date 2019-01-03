@@ -20,7 +20,8 @@ In this mini project, we will be utilizing Glitch as our text editor and hosting
 ```
 "C:\Program Files\Tableau\Tableau <version>\bin\tableau.exe" --remote-debugging-port=8696
 ```
-4. In your browser, go to the [debugging homepage](http://localhost:8696). (If you are using Desktop 2018.3 or lower please see instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging.
+4. Download the ParameterToday workbook
+5. In your browser, go to the [debugging homepage](http://localhost:8696). (If you are using Desktop 2018.3 or lower please see instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging.
 
 ###### Mac
 1. Open a Terminal window.
@@ -40,6 +41,7 @@ open /Applications/Tableau\ Desktop\ <version>.app --args --remote-debugging-por
 4. The first step of any extension is to initialize. Add the following code to start the initialization:
 ```
 tableau.extensions.initializeAsync().then(() => {
-    console.log('hey there');
+    console.log('Initialized!');
 });
 ```
+5. To check that 
