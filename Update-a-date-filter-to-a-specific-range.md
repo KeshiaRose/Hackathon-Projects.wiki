@@ -10,7 +10,9 @@ In this mini project, we will be utilizing Glitch as our text editor and hosting
 2. To keep your project and make all your projects easy to find later click "Sign In" to create an account.
 3. Click on the "Show live" link at the top to go to your project page.
 4. Copy the URL on that page, it should look something like: `https://quilt-rest.glitch.me/`.
-5. Download this empty [manifest file]( https://keshiarose.github.io/Hackathon-Projects/ParameterDate/MyAwesomeExtension.trex). Open it in a text editor like Visual Studio Code or Notepad. Change "YOUR URL HERE" to the URL you copied in the last step and save.
+5. Close the live preview page and go back to the editor. Click on MyAwesomeExtension.trex to open it. Change "YOUR URL HERE" to the URL you copied in the last step.
+6. Download the MyAwesomeExtension.trex file by editing and pasting the below link into your browser window.
+`<YOUR URL HERE>/MyAwesomeExtension.trex`. The file should download into your downloads folder.
 
 ### Start Desktop in debug mode
 ###### Windows
@@ -31,8 +33,12 @@ open /Applications/Tableau\ Desktop\ <version>.app --args --remote-debugging-por
 ```
 3. In your browser, go to the [debugging homepage](http://localhost:8696). (If you are using Desktop 2018.3 or lower please see instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging.
 
+### Test your extension
+1. Download and open [DateRange.twbx](https://keshiarose.github.io/Hackathon-Projects/DateRange/DateRange.twbx)
+2. 
+
 ### Start coding!
-1. In the `<head>` of your index.html file add a line to reference the Tableau Extensions API library:
+1. Before the `</head>` line of your index.html file add a line to reference the Tableau Extensions API library:
 ```
 <script src="https://cdn.jsdelivr.net/gh/tableau/extensions-api/lib/tableau-extensions-1.latest.js"></script>
 ```
