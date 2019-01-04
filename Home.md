@@ -9,3 +9,8 @@ Requirements: IFTTT Account (Free), Mobile phone
 API: Extensions API\
 Difficulty: ⚫⚫⚪⚪\
 Requirements: Text editor, Web hosting or local web server
+
+### [Update a date filter to a specific range](https://github.com/KeshiaRose/Hackathon-Projects/wiki/Update-a-date-filter-to-a-specific-range)
+API: Extensions API\
+Difficulty: ⚫⚫⚪⚪\
+Requirements: Text editor, Web hosting or local web server
