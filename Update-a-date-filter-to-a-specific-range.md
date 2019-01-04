@@ -35,10 +35,13 @@ open /Applications/Tableau\ Desktop\ <version>.app --args --remote-debugging-por
 
 ### Test your extension
 1. Download and open [DateRange.twbx](https://keshiarose.github.io/Hackathon-Projects/DateRange/DateRange.twbx)
-2. 
+2. Drag and drop a new "Extension" object (bottom left pane) to the bottom of your dashboard.
+3. Allow the extension to run.
+4. Confirm that you see "This is an extension!".
 
 ### Start coding!
 1. Before the `</head>` line of your index.html file add a line to reference the Tableau Extensions API library:
 ```
 <script src="https://cdn.jsdelivr.net/gh/tableau/extensions-api/lib/tableau-extensions-1.latest.js"></script>
 ```
+2. 
