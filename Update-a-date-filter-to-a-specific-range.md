@@ -22,8 +22,6 @@ In this mini project, we will be utilizing Glitch as our text editor and hosting
 ```
 "C:\Program Files\Tableau\Tableau <version>\bin\tableau.exe" --remote-debugging-port=8696
 ```
-4. Download the ParameterToday workbook
-5. In your browser, go to the [debugging homepage](http://localhost:8696). (If you are using Desktop 2018.3 or lower please see instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging.
 
 ###### Mac
 1. Open a Terminal window.
@@ -31,13 +29,17 @@ In this mini project, we will be utilizing Glitch as our text editor and hosting
 ```
 open /Applications/Tableau\ Desktop\ <version>.app --args --remote-debugging-port=8696
 ```
-3. In your browser, go to the [debugging homepage](http://localhost:8696). (If you are using Desktop 2018.3 or lower please see instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging.
 
 ### Test your extension
-1. Download and open [DateRange.twbx](https://keshiarose.github.io/Hackathon-Projects/DateRange/DateRange.twbx)
+1. Download and open [DateRange.twbx](https://keshiarose.github.io/Hackathon-Projects/DateRange/DateRange.twbx) in the Desktop you just opened with the debugger. (File > Open, not double click)
 2. Drag and drop a new "Extension" object (bottom left pane) to the bottom of your dashboard.
 3. Allow the extension to run.
 4. Confirm that you see "This is an extension!".
+
+### Learn to debug
+1. In your browser, go to the [debugging homepage](http://localhost:8696)(http://localhost:8696). (If you are using Desktop 2018.3 or lower please see instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging.
+2. Click on your extension in the browser (should be named "My Awesome Extension").
+
 
 ### Start coding!
 1. Before the `</head>` line of your index.html file add a line to reference the Tableau Extensions API library:
