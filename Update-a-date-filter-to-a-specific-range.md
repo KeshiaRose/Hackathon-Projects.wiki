@@ -31,20 +31,36 @@ open /Applications/Tableau\ Desktop\ <version>.app --args --remote-debugging-por
 ```
 
 ### Test your extension
-1. Download and open [DateRange.twbx](https://keshiarose.github.io/Hackathon-Projects/DateRange/DateRange.twbx) in the Desktop you just opened with the debugger. (File > Open, not double click)
+1. Download and open [DateRange.twbx](https://keshiarose.github.io/Hackathon-Projects/DateRange/DateRange.twbx) in the Desktop instance you just opened with the debugger. (File > Open, not double click)
 2. Drag and drop a new "Extension" object (bottom left pane) to the bottom of your dashboard.
 3. Allow the extension to run.
 4. Confirm that you see "This is an extension!".
 
-### Learn to debug
-1. In your browser, go to the [debugging homepage](http://localhost:8696) (`http://localhost:8696`).\
-_If you are using Desktop 2018.3 or lower please follow the instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging._
-2. Click on your extension in the browser (should be named "My Awesome Extension").
-
-
 ### Start coding!
-1. Before the `</head>` line of your index.html file add a line to reference the Tableau Extensions API library:
+1. In Glitch, go to your index.html file and before the `</head>` line, add a line to reference the Tableau Extensions API library:
 ```
 <script src="https://cdn.jsdelivr.net/gh/tableau/extensions-api/lib/tableau-extensions-1.latest.js"></script>
 ```
-2. 
+2. Next, go to the script.js file (which is already referenced in index.html) and add the following to initialize your extension:
+```
+tableau.extensions.initializeAsynch().then(() => {
+  console.log('I have been initialized!!')
+});
+```
+
+### Wait! Let's learn to debug
+1. In your browser, go to the [debugging homepage](http://localhost:8696) (`http://localhost:8696`).\
+_If you are using Desktop 2018.3 or lower please follow the instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging._
+2. Click on your extension in the browser (should be named "My Awesome Extension").
+3. If it's not already selected, click the "Console" tab at the top to open the console.
+4. Notice we're getting an error saying `Uncaught TypeError: tableau.extensions.initializeAsynch is not a function at script.js:1`. Looks like there is a typo in our call to initialize. remove the 'h' from the end of the function call initializeAsynch -> initializeAsync in script.js.
+```
+tableau.extensions.initializeAsync().then(() => {
+  console.log('I have been initialized!!')
+});
+```
+5. Reload the extension in Tableau by clicking the down arrow on the extension zone and selecting 'reload' from the menu.
+6. In your browser with the debugger, go to `http://localhost:8696` again and click on "My Awesome Extension". (Note you must reload the page, hitting back alone will not reset the console)
+7. You should now see the message "I have been initialized!!" in the console. Use this console to test and debug your extension as you work.
+
+### Updating a date range filter
