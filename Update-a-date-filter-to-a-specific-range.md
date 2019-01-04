@@ -37,7 +37,8 @@ open /Applications/Tableau\ Desktop\ <version>.app --args --remote-debugging-por
 4. Confirm that you see "This is an extension!".
 
 ### Learn to debug
-1. In your browser, go to the [debugging homepage](http://localhost:8696)(http://localhost:8696). (If you are using Desktop 2018.3 or lower please see instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging.
+1. In your browser, go to the [debugging homepage](http://localhost:8696) (`http://localhost:8696`).\
+_If you are using Desktop 2018.3 or lower please follow the instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging._
 2. Click on your extension in the browser (should be named "My Awesome Extension").
 
 
