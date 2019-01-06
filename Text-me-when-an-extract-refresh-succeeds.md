@@ -1,6 +1,6 @@
 API: Webhooks\
 Difficulty: ⚫⚪⚪⚪\
-Requirements: IFTTT Account (Free), Mobile phone
+Requirements: [IFTTT Account (Free)](https://ifttt.com), [Postman](https://www.getpostman.com/), Mobile phone
 
 This mini project will show you how to set up a webhook that triggers when an extract refresh fails and sends you a text. Webhooks are a way for services to be notified of events that happen in Tableau Server/Online. This example will show you the basics of getting a simple integration set up.
 
@@ -24,7 +24,39 @@ This mini project will show you how to set up a webhook that triggers when an ex
 6. Click "Test It" and you should get a text!
 
 ### Set up the webhook in Tableau Server/Online
-----Coming soon----
+1. Download the [Postman collection fo Webhooks](https://github.com/tableau/webhooks-docs/blob/master/Postman-Collection-Tableau-Webhooks.json).
+2. Open [Postman](https://www.getpostman.com/)
+3. Click File > Import and choose the Postman collection you downloaded. The collection appears on the left.
+4. To configure the variables in the collection, click the ellipsis beside the collection name in the left sidebar.
+5. Click Edit.
+6. Click the Variables tab, change the Tableau_Server variable to the correct server. Click Update.
+7. Drill down on the collection (you can choose JSON or XML) and click Sign-in, this will create a new tab for your request.
+8. Click on **Body** and edit the inputs. For example, if you are using JSON you should see the following:
+```
+{
+  "credentials": {
+     "site": {
+        "contentUrl": ""
+     },
+     "name": "<Replace_Me>",
+     "password": "<Replace_Me>"
+  }
+}
+```
+9. Add your specific site, username and password to the body, for example:
+```
+{
+  "credentials": {
+     "site": {
+        "contentUrl": "myawesomesite"
+     },
+     "name": "janedoe",
+     "password": "securepassword123"
+  }
+}
+```
+_Note: the contentUrl is what you see in the address bar when you go to that site on Server/Online. For example: "My Awesome Site" might be "myawesomesite"._
+10. Click **Send**
 
 ### Challenge exercises:
 1. Change the output method.
