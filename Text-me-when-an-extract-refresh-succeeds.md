@@ -2,35 +2,36 @@ API: Webhooks\
 Difficulty: ⚫⚪⚪⚪\
 Requirements: [IFTTT Account (Free)](https://ifttt.com), [Postman](https://www.getpostman.com/), Mobile phone
 
-This mini project will show you how to set up a webhook that triggers when an extract refresh fails and sends you a text. Webhooks are a way for services to be notified of events that happen in Tableau Server/Online. This example will show you the basics of getting a simple integration set up.
+This mini project will show you how to set up a webhook that triggers when an extract refresh succeeds and sends you a text. Webhooks are a way for services to be notified of events that happen in Tableau Server/Online. This example will show you the basics of getting a simple integration set up.
 
 ### Set up the receiving service
 1. If you do not already have an IFTTT account you can sign up for one [here](https://ifttt.com).
-2. Once logged in, go to "My Applets" and create a new applet.
-3. Select "this", then search for "webhooks" and select it.
-4. Choose the trigger of "Receive a web request".
-5. Give your event a name (remember this for later) and click "Create trigger".
-6. Select "that", then click on "SMS". If this is your first time using the SMS service you will need to connect it by adding and verifying your phone number.
-7. Choose the action of "Send me an SMS". 
-8. Edit the message that is being sent and click "Create action"
-9. Click Finish
+2. Once logged in, go to **My Applets** and create a new applet.
+3. Select **this**, then search for "webhooks" and select it.
+4. Choose the trigger of **Receive a web request**.
+5. Give your event a name (remember this for later) and click **Create trigger**.
+6. Select **that**, then click on **SMS**. If this is your first time using the SMS service you will need to connect it by adding and verifying your phone number.
+7. Choose the action of **Send me an SMS**. 
+8. Edit the message that is being sent and click **Create action**.
+9. Click Finish.
 
 ### Test the IFTTT setup
-1. Go to your "MY Applets" page and click on the Services tab
-2. Click on Webhooks.
-3. Click on Settings.
+1. Go to your **MY Applets** page and click on the **Services** tab
+2. Click on **Webhooks**.
+3. Click on **Settings**.
 4. Find the URL on the page and go there. It should look something like `https://maker.ifttt.com/use/<key>`.
 5. Under "Make a POST or GET web request to:" edit the {event} to what you named your event above.
-6. Click "Test It" and you should get a text!
+6. Click **Test It** and you should get a text!
+7. Copy down the full URL you see under "Make a POST or GET web request to:", it should look something like this: `https://maker.ifttt.com/trigger/ExtractText/with/key/makF46ZIbtPbEv3CJTal_t`, _Note: make sure the event name is in there, it may not copy directly._
 
 ### Set up the webhook in Tableau Server/Online
-1. Download the [Postman collection fo Webhooks](https://github.com/tableau/webhooks-docs/blob/master/Postman-Collection-Tableau-Webhooks.json).
+1. Download the [Postman collection for Webhooks](https://github.com/tableau/webhooks-docs/blob/master/Postman-Collection-Tableau-Webhooks.json).
 2. Open [Postman](https://www.getpostman.com/)
-3. Click File > Import and choose the Postman collection you downloaded. The collection appears on the left.
+3. Click **File** > **Import** and choose the Postman collection you downloaded. The collection appears on the left.
 4. To configure the variables in the collection, click the ellipsis beside the collection name in the left sidebar.
-5. Click Edit.
-6. Click the Variables tab, change the Tableau_Server variable to the correct server. Click Update.
-7. Drill down on the collection (this tutorial will be using JSON) and click Sign-in, this will create a new tab for your request.
+5. Click **Edit**.
+6. Click the Variables tab, change the Tableau_Server variable to the correct server. Click **Update**.
+7. Drill down on the collection (this tutorial will be using JSON) and click **Sign-in**, this will create a new tab for your request.
 8. Click on **Body** and you should see the following:
 ```
 {
@@ -43,7 +44,8 @@ This mini project will show you how to set up a webhook that triggers when an ex
   }
 }
 ```
-9. Add your specific site, username and password to the body, for example:
+9. Add your specific site, username and password to the body.\
+_Note: the contentUrl is what you see in the address bar when you go to that site on Server/Online. For example: "My Awesome Site" might be "myawesomesite"._
 ```
 {
   "credentials": {
@@ -55,7 +57,6 @@ This mini project will show you how to set up a webhook that triggers when an ex
   }
 }
 ```
-_Note: the contentUrl is what you see in the address bar when you go to that site on Server/Online. For example: "My Awesome Site" might be "myawesomesite"._\
 10. Click **Send**
 11. If everything was successful, below the body you should see a response similar to this:
 ```
@@ -70,6 +71,42 @@ _Note: the contentUrl is what you see in the address bar when you go to that sit
         },
         "token": "QHUpb3fsRH6AQuQhfharpRQ|UZgGfdcaAOokMtFaNOfHKd7CcbB0My8QWLf"
     }
+}
+```
+12. Go back to where you set the server variable and set the Site_ID and Tableau_Auth_Token variables with information in the response.
+13. Next, in the side panel click on **Create a webhook** then click on **Body** and you should see the following:
+```
+{
+   "webhook": {
+      "webhook-source": {
+         "webhook-source-event-workbook-created": {}
+      },
+      "webhook-destination": {
+         "webhook-destination-http": {
+            "method": "POST",
+            "url": "https://<REPLACE_ME>"
+         }
+      },
+      "name": "MY_WEBHOOK"
+   }
+}
+```
+14. First change "webhook-source-event-workbook-created" to be "webhook-source-event-datasource-refresh-succeeded".
+15. Then paste in the url from IFTTT.  Finally, give your webhook a name. Your body should look something like this:
+```
+{
+   "webhook": {
+      "webhook-source": {
+         "webhook-source-event-datasource-refresh-succeeded": {}
+      },
+      "webhook-destination": {
+         "webhook-destination-http": {
+            "method": "POST",
+            "url": "https://maker.ifttt.com/trigger/ExtractText/with/key/makF46ZIbtPbEv3CJTal_t"
+         }
+      },
+      "name": "ExtractText"
+   }
 }
 ```
 
