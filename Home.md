@@ -3,7 +3,7 @@ Welcome to the #DataDev Hackathon Guide, a place to find tools to help you get s
 ### [Text me when an extract refresh succeeds](https://github.com/KeshiaRose/Hackathon-Projects/wiki/Text-me-when-an-extract-refresh-succeeds)
 API: Webhooks\
 Difficulty: ⚫⚪⚪⚪\
-Requirements: IFTTT Account (Free), Mobile phone
+Requirements: [IFTTT Account (Free)](https://ifttt.com), [Postman](https://www.getpostman.com/), Mobile phone
 
 ### [Update a parameter to today's date](https://github.com/KeshiaRose/Hackathon-Projects/wiki/Update-a-parameter-to-today's-date)
 API: Extensions API\
