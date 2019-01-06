@@ -22,7 +22,8 @@ This mini project will show you how to set up a webhook that triggers when an ex
 4. Find the URL on the page and go there. It should look something like `https://maker.ifttt.com/use/<key>`.
 5. Under "Make a POST or GET web request to:" edit the {event} to what you named your event above.
 6. Click **Test It** and you should get a text!
-7. Copy down the full URL you see under "Make a POST or GET web request to:", it should look something like this: `https://maker.ifttt.com/trigger/ExtractText/with/key/makF46ZIbtPbEv3CJTal_t`, _Note: make sure the event name is in there, it may not copy directly._
+7. Copy down the full URL you see under "Make a POST or GET web request to:" as we will need this to set up our webhook. It should look something like this: `https://maker.ifttt.com/trigger/ExtractSendText/with/key/makF46ZIbtPbEv3CJTal_t`\
+_Note: make sure the event name is in there, it may not copy directly._
 
 ### Set up the webhook in Tableau Server/Online
 1. Download the [Postman collection for Webhooks](https://github.com/tableau/webhooks-docs/blob/master/Postman-Collection-Tableau-Webhooks.json).
@@ -102,13 +103,14 @@ _Note: the contentUrl is what you see in the address bar when you go to that sit
       "webhook-destination": {
          "webhook-destination-http": {
             "method": "POST",
-            "url": "https://maker.ifttt.com/trigger/ExtractText/with/key/makF46ZIbtPbEv3CJTal_t"
+            "url": "https://maker.ifttt.com/trigger/ExtractSendText/with/key/makF46ZIbtPbEv3CJTal_t"
          }
       },
-      "name": "ExtractText"
+      "name": "ExtractSendText"
    }
 }
 ```
+16. Click **Send**
 
 ### Challenge exercises:
 1. Change the output method.
