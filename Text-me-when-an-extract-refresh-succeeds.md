@@ -30,8 +30,8 @@ This mini project will show you how to set up a webhook that triggers when an ex
 4. To configure the variables in the collection, click the ellipsis beside the collection name in the left sidebar.
 5. Click Edit.
 6. Click the Variables tab, change the Tableau_Server variable to the correct server. Click Update.
-7. Drill down on the collection (you can choose JSON or XML) and click Sign-in, this will create a new tab for your request.
-8. Click on **Body** and edit the inputs. For example, if you are using JSON you should see the following:
+7. Drill down on the collection (this tutorial will be using JSON) and click Sign-in, this will create a new tab for your request.
+8. Click on **Body** and you should see the following:
 ```
 {
   "credentials": {
@@ -55,8 +55,23 @@ This mini project will show you how to set up a webhook that triggers when an ex
   }
 }
 ```
-_Note: the contentUrl is what you see in the address bar when you go to that site on Server/Online. For example: "My Awesome Site" might be "myawesomesite"._
+_Note: the contentUrl is what you see in the address bar when you go to that site on Server/Online. For example: "My Awesome Site" might be "myawesomesite"._\
 10. Click **Send**
+11. If everything was successful, below the body you should see a response similar to this:
+```
+{
+    "credentials": {
+        "site": {
+            "id": "7ah7244b-g106-4f70-b5cb-960053c9982qu",
+            "contentUrl": "myawesomesite"
+        },
+        "user": {
+            "id": "db9lo9b2-1hg3-46h4-824f-6a09abid109cx"
+        },
+        "token": "QHUpb3fsRH6AQuQhfharpRQ|UZgGfdcaAOokMtFaNOfHKd7CcbB0My8QWLf"
+    }
+}
+```
 
 ### Challenge exercises:
 1. Change the output method.
