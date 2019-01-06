@@ -141,4 +141,4 @@ _Note: the contentUrl is what you see in the address bar when you go to that sit
 ### Challenge exercises
 Now that you know the basics of webhooks, try implementing the following bonus challenges.
 1. Change the output method.
-2. Add values to the text message.
+2. Create a different webhook for workbooks being added.
