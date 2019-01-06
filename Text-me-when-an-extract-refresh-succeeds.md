@@ -25,15 +25,17 @@ This mini project will show you how to set up a webhook that triggers when an ex
 7. Copy down the full URL you see under "Make a POST or GET web request to:" as we will need this to set up our webhook. It should look something like this: `https://maker.ifttt.com/trigger/ExtractSendText/with/key/makF46ZIbtPbEv3CJTal_t`\
 _Note: make sure the event name is in there, it may not copy directly._
 
-### Set up the webhook in Tableau Server/Online
+### Set up the Postman collection
 1. Download the [Postman collection for Webhooks](https://github.com/tableau/webhooks-docs/blob/master/Postman-Collection-Tableau-Webhooks.json).
 2. Open [Postman](https://www.getpostman.com/)
 3. Click **File** > **Import** and choose the Postman collection you downloaded. The collection appears on the left.
 4. To configure the variables in the collection, click the ellipsis beside the collection name in the left sidebar.
 5. Click **Edit**.
 6. Click the Variables tab, change the Tableau_Server variable to the correct server. Click **Update**.
-7. Drill down on the collection (this tutorial will be using JSON) and click **Sign-in**, this will create a new tab for your request.
-8. Click on **Body** and you should see the following:
+
+### Sign in to your server
+1. Drill down on the collection (this tutorial will be using JSON) and click **Sign-in**, this will create a new tab for your request.
+2. Click on **Body** and you should see the following:
 ```
 {
   "credentials": {
@@ -45,7 +47,7 @@ _Note: make sure the event name is in there, it may not copy directly._
   }
 }
 ```
-9. Add your specific site, username and password to the body.\
+3. Add your specific site, username and password to the body.\
 _Note: the contentUrl is what you see in the address bar when you go to that site on Server/Online. For example: "My Awesome Site" might be "myawesomesite"._
 ```
 {
@@ -58,8 +60,8 @@ _Note: the contentUrl is what you see in the address bar when you go to that sit
   }
 }
 ```
-10. Click **Send**
-11. If everything was successful, below the body you should see a response similar to this:
+4. Click **Send**
+5. If everything was successful, below the body you should see a response similar to this:
 ```
 {
     "credentials": {
@@ -74,8 +76,10 @@ _Note: the contentUrl is what you see in the address bar when you go to that sit
     }
 }
 ```
-12. Go back to where you set the server variable and set the Site_ID and Tableau_Auth_Token variables with information in the response.
-13. Next, in the side panel click on **Create a webhook** then click on **Body** and you should see the following:
+6. Go back to where you set the server variable and set the Site_ID and Tableau_Auth_Token variables with information in the response.
+
+### Create the webhook
+1. Next, in the side panel click on **Create a webhook** then click on **Body** and you should see the following:
 ```
 {
    "webhook": {
@@ -92,8 +96,8 @@ _Note: the contentUrl is what you see in the address bar when you go to that sit
    }
 }
 ```
-14. First change "webhook-source-event-workbook-created" to be "webhook-source-event-datasource-refresh-succeeded".
-15. Then paste in the url from IFTTT.  Finally, give your webhook a name. Your body should look something like this:
+2. First change "webhook-source-event-workbook-created" to be "webhook-source-event-datasource-refresh-succeeded".
+3. Then paste in the url from IFTTT.  Finally, give your webhook a name. Your body should look something like this:
 ```
 {
    "webhook": {
@@ -110,8 +114,31 @@ _Note: the contentUrl is what you see in the address bar when you go to that sit
    }
 }
 ```
-16. Click **Send**
+4. Click **Send**. If it was successful you should receive a response like this:
+```
+{
+    "webhook": {
+        "webhook-source": {
+            "webhook-source-event-datasource-refresh-succeeded": {}
+        },
+        "webhook-destination": {
+            "webhook-destination-http": {
+                "method": "POST",
+                "url": "https://maker.ifttt.com/trigger/ExtractSendText/with/key/dngF46ZImxFbEv3CJTzm_t"
+            }
+        },
+        "id": "58a6c974-4f5c-42c0-b766-8c5d877a6d6f",
+        "name": ""
+    }
+}
+```
+5. Again, update the variable list with the ID of your new webhook.
 
-### Challenge exercises:
+### Test your webhook
+1. In the side panel click on **Test webhook** and click **Send**. You should receive a text!
+2. To try it out for real, publish an extract to your server and run a refresh. If you did everything correctly you should receive a text!
+
+### Challenge exercises
+Now that you know the basics of webhooks, try implementing the following bonus challenges.
 1. Change the output method.
 2. Add values to the text message.
