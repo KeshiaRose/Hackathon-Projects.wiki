@@ -64,3 +64,6 @@ tableau.extensions.initializeAsync().then(() => {
 7. You should now see the message "I have been initialized!!" in the console. Use this console to test and debug your extension as you work.
 
 ### Updating a date range filter
+1. Make sure you have the latest data to work with by refreshing the extract. **Data** > **Historical AMZN Data** > **Extract** > **Refresh**\
+_Note: You may not see the latest data until you adjust the filter._
+2. 
