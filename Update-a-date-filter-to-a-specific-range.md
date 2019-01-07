@@ -7,10 +7,10 @@ This mini project will show you how to set up an extension that will automatical
 ### Set up your environment
 In this mini project, we will be utilizing Glitch as our text editor and hosting service.
 1. Create your own copy of the starter project by [remixing it](https://glitch.com/edit/#!/remix/quilt-rest). 
-2. To keep your project and make all your projects easy to find later click "Sign In" to create an account.
-3. Click on the "Show live" link at the top to go to your project page.
+2. To keep your project and make all your projects easy to find later click **Sign In** to create an account.
+3. Click on the **Show live** link at the top to go to your project page.
 4. Copy the URL on that page, it should look something like: `https://quilt-rest.glitch.me/`.
-5. Close the live preview page and go back to the editor. Click on MyAwesomeExtension.trex to open it. Change "YOUR URL HERE" to the URL you copied in the last step.
+5. Close the live preview page and go back to the editor. Click on MyAwesomeExtension.trex to open it. Change `YOUR URL HERE` to the URL you copied in the last step.
 6. Download the MyAwesomeExtension.trex file by editing and pasting the below link into your browser window.
 `<YOUR URL HERE>/MyAwesomeExtension.trex`. The file should download into your downloads folder.
 
@@ -32,7 +32,7 @@ open /Applications/Tableau\ Desktop\ <version>.app --args --remote-debugging-por
 
 ### Test your extension
 1. Download and open [DateRange.twbx](https://keshiarose.github.io/Hackathon-Projects/DateRange/DateRange.twbx) in the Desktop instance you just opened with the debugger. (File > Open, not just double click)
-2. Drag and drop a new "Extension" object (bottom left pane) to the bottom of your dashboard.
+2. Drag and drop a new **Extension** object (bottom left pane) to the bottom of your dashboard.
 3. Allow the extension to run.
 4. Confirm that you see "This is an extension!".
 5. Go back to Glitch and change "This is an extension!" to a different phrase.
@@ -54,18 +54,18 @@ tableau.extensions.initializeAsynch().then(() => {
 1. In your browser, go to the [debugging homepage](http://localhost:8696) (`http://localhost:8696`).\
 _If you are using Desktop 2018.3 or lower please follow the instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging._
 2. Click on your extension in the browser (should be named "My Awesome Extension").
-3. If it's not already selected, click the "Console" tab at the top to open the console.
+3. If it's not already selected, click the **Console** tab at the top to open the console.
 4. Notice we're getting an error saying `Uncaught TypeError: tableau.extensions.initializeAsynch is not a function at script.js:1`. Looks like there is a typo in our call to initialize. Remove the 'h' from the end of the function call initializeAsynch -> initializeAsync in script.js.
 ```
 tableau.extensions.initializeAsync().then(() => {
   console.log('I have been initialized!!')
 });
 ```
-5. Reload the extension in Tableau by clicking the down arrow on the extension zone and selecting 'reload' from the menu.
-6. In your browser with the debugger, go to `http://localhost:8696` again and click on "My Awesome Extension". (Note you must reload the page, hitting back alone will not reset the console)
+5. Reload the extension in Tableau by clicking the down arrow on the extension zone and selecting **Reload** from the menu.
+6. In your browser with the debugger, go to `http://localhost:8696` again and click on **My Awesome Extension**. (Note you must reload the page, hitting back alone will not reset the console)
 7. You should now see the message "I have been initialized!!" in the console. Use this console to test and debug your extension as you work.
 
-### Automatically set date range filter.
+### Automatically set a date range filter.
 Our goal in this section will be to set the date range filter to a lower bound of one year ago, and an upper bound of today.
 1. Make sure you have the latest data to work with by refreshing the extract. **Data** > **Historical AMZN Data** > **Extract** > **Refresh**\
 _Note: You will not see the latest data in the viz until you adjust the filter._
