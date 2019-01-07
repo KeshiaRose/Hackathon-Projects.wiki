@@ -5,12 +5,12 @@ API: Webhooks\
 Difficulty: ⚫⚪⚪⚪\
 Requirements: [IFTTT Account (Free)](https://ifttt.com), [Postman](https://www.getpostman.com/), Mobile phone
 
-### [Update a parameter to today's date](https://github.com/KeshiaRose/Hackathon-Projects/wiki/Update-a-parameter-to-today's-date)
+### [Update a date filter to a specific range](https://github.com/KeshiaRose/Hackathon-Projects/wiki/Update-a-date-filter-to-a-specific-range)
 API: Extensions API\
 Difficulty: ⚫⚫⚪⚪\
 Requirements: Text editor, Web hosting or local web server
 
-### [Update a date filter to a specific range](https://github.com/KeshiaRose/Hackathon-Projects/wiki/Update-a-date-filter-to-a-specific-range)
+### [Update a parameter to today's date](https://github.com/KeshiaRose/Hackathon-Projects/wiki/Update-a-parameter-to-today's-date)
 API: Extensions API\
 Difficulty: ⚫⚫⚪⚪\
 Requirements: Text editor, Web hosting or local web server
