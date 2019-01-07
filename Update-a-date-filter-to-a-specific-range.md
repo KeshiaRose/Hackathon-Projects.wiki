@@ -132,3 +132,9 @@ function updateFilterRange(worksheet, fieldName) {
 }
 ```
 13. Test your extension by setting the date range filter to month range and then reload your extension. Notice the range filter changes to a lower bound of one year ago, and an upper bound of today and the viz updates.
+
+### Challenge exercises
+Now that you know the basics of updating date range filters, try implementing the following bonus challenges.
+1. Add a filter for the closing price and automatically update it to a certain range.
+2. Set the filter to one week ago or one month ago.
+3. Add buttons that set the date to specific ranges, like YTD, last week etc.
