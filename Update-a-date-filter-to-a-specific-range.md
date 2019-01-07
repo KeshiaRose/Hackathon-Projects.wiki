@@ -40,11 +40,11 @@ open /Applications/Tableau\ Desktop\ <version>.app --args --remote-debugging-por
 
 ### Start coding!
 1. In Glitch, go to your index.html file and before the `</head>` line, add a line to reference the Tableau Extensions API library:
-```
+```html
 <script src="https://cdn.jsdelivr.net/gh/tableau/extensions-api/lib/tableau-extensions-1.latest.js"></script>
 ```
 2. Next, go to the script.js file (which is already referenced in index.html) and add the following to initialize your extension:
-```
+```javascript
 tableau.extensions.initializeAsynch().then(() => {
   console.log('I have been initialized!!')
 });
@@ -56,7 +56,7 @@ _If you are using Desktop 2018.3 or lower please follow the instructions [here](
 2. Click on your extension in the browser (should be named "My Awesome Extension").
 3. If it's not already selected, click the **Console** tab at the top to open the console.
 4. Notice we're getting an error saying `Uncaught TypeError: tableau.extensions.initializeAsynch is not a function at script.js:1`. Looks like there is a typo in our call to initialize. Remove the 'h' from the end of the function call initializeAsynch -> initializeAsync in script.js.
-```
+```javascript
 tableau.extensions.initializeAsync().then(() => {
   console.log('I have been initialized!!')
 });
@@ -76,28 +76,28 @@ _Note: You will not see the latest data in the viz until you adjust the filter._
 4. Since applyRangeFilterAsync() is a method on a worksheet we first have to get a worksheet to call it on. But to get the worksheet, first, we have to get the dashboard. After initializing we can get access to the dashboard by adding the following line into the .then() block replacing the console log: [`let dashboard = tableau.extensions.dashboardContent.dashboard;`](https://tableau.github.io/extensions-api/docs/index.html)
 5. Then from there, we can get the desired worksheet by adding the following line next: `let selectedWorksheet = dashboard.worksheets.find(w => w.name === 'Historical Trend');`. Here we're using the [**find()**](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find) function to choose a specific worksheet. _Note: Try console logging **dashboard** and **worksheet** to see their structure._
 6. At this point your script.js file should look something like this:
-```
+```javascript
 tableau.extensions.initializeAsync().then(() => {
     let dashboard = tableau.extensions.dashboardContent.dashboard;
     let selectedWorksheet = dashboard.worksheets.find(w => w.name === 'Historical Trend');
 });
 ```
 7. Let's add a function to do the work of getting the right dates and setting the filter. Below the entire initialize function add a new [function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions): 
-```
+```javascript
 function updateFilterRange(worksheet, fieldName) {
 
 }
 ```
 _Note: our new function takes two parameters of it's own, worksheet and fieldName._
 8. Inside this method we will get [today's date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) & [subtract a year](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setFullYear) from it for our minimum.
-```
+```javascript
 let today = new Date();
 let lastYear = new Date();
 lastYear.setFullYear(today.getFullYear()-1);
 ```
 9. Now that we have the two dates we need for our min and max parameters (nullOption is optional) we can use applyRangeFilterAsync(): `worksheet.applyRangeFilterAsync(fieldName, { min: lastYear, max: today});`
 10. At this point your script.js file should look something like this:
-```
+```javascript
 tableau.extensions.initializeAsync().then(() => {
     let dashboard = tableau.extensions.dashboardContent.dashboard;
     let selectedWorksheet = dashboard.worksheets.find(w => w.name === 'Historical Trend');
@@ -111,12 +111,12 @@ function updateFilterRange(worksheet, fieldName) {
 }
 ```
 11. Now that we have our function, let's call it when we initialize. Add the following into your initialize function: 
-```
+```javascript
 let fieldName = 'Date';
 updateFilterRange(selectedWorksheet, fieldName);
 ```
 12. Finally, your script.js file should look like this:
-```
+```javascript
 tableau.extensions.initializeAsync().then(() => {
     let dashboard = tableau.extensions.dashboardContent.dashboard;
     let selectedWorksheet = dashboard.worksheets.find(w => w.name === 'Historical Trend');
