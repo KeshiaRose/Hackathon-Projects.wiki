@@ -72,9 +72,9 @@ _Note: You will not see the latest data in the viz until you adjust the filter._
 2. Before we begin, familiarize yourself with the [Extensions API Reference](https://tableau.github.io/extensions-api/docs/index.html). All filter-setting functions stem from worksheet objects. We will be using [applyRangeFilterAsync()](https://tableau.github.io/extensions-api/docs/interfaces/worksheet.html#applyrangefilterasync) in this example to change the filter.
 3. Notice that applyRangeFilterAsync() takes two parameters:
     * fieldName: this takes a string of the field you want to filter.
-    * filterOptions: this takes a [RangeFilterOptions](https://tableau.github.io/extensions-api/docs/interfaces/rangefilteroptions.html) object. This object takes optional min, max and nullOption parameters.
+    * filterOptions: this takes a [RangeFilterOptions](https://tableau.github.io/extensions-api/docs/interfaces/rangefilteroptions.html) object. This object takes the optional min, max, and nullOption parameters.
 4. Since applyRangeFilterAsync() is a method on a worksheet we first have to get a worksheet to call it on. But to get the worksheet, first, we have to get the dashboard. After initializing we can get access to the dashboard by adding the following line into the .then() block replacing the console log: [`let dashboard = tableau.extensions.dashboardContent.dashboard;`](https://tableau.github.io/extensions-api/docs/index.html)
-5. Then from there we can get the desired worksheet by adding the following line next: `let selectedWorksheet = dashboard.worksheets.find(w => w.name === 'Historical Trend');`. Here we're using the [**find()**](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find) function to choose a specific worksheet. _Note: Try console logging **dashboard** and **worksheet** to see their structure._
+5. Then from there, we can get the desired worksheet by adding the following line next: `let selectedWorksheet = dashboard.worksheets.find(w => w.name === 'Historical Trend');`. Here we're using the [**find()**](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find) function to choose a specific worksheet. _Note: Try console logging **dashboard** and **worksheet** to see their structure._
 6. At this point your script.js file should look something like this:
 ```
 tableau.extensions.initializeAsync().then(() => {
@@ -100,7 +100,7 @@ lastYear.setFullYear(today.getFullYear()-1);
 ```
 tableau.extensions.initializeAsync().then(() => {
     let dashboard = tableau.extensions.dashboardContent.dashboard;
-    let selectedWorksheet = dashboard.worksheets.find(w => w.name === 'Timeline');
+    let selectedWorksheet = dashboard.worksheets.find(w => w.name === 'Historical Trend');
 });
 
 function updateFilterRange(worksheet, fieldName) {
@@ -110,4 +110,25 @@ function updateFilterRange(worksheet, fieldName) {
     worksheet.applyRangeFilterAsync(fieldName, { min: lastYear, max: today});
 }
 ```
-11. 
+11. Now that we have our function, let's call it when we initialize. Add the following into your initialize function: 
+```
+let fieldName = 'Date';
+updateFilterRange(selectedWorksheet, fieldName);
+```
+12. Finally, your script.js file should look like this:
+```
+tableau.extensions.initializeAsync().then(() => {
+    let dashboard = tableau.extensions.dashboardContent.dashboard;
+    let selectedWorksheet = dashboard.worksheets.find(w => w.name === 'Historical Trend');
+    let fieldName = 'Date';
+    updateFilterRange(selectedWorksheet, fieldName);
+});
+
+function updateFilterRange(worksheet, fieldName) {
+    let today = new Date();
+    let lastYear = new Date();
+    lastYear.setFullYear(today.getFullYear()-1);
+    worksheet.applyRangeFilterAsync(fieldName, { min: lastYear, max: today});
+}
+```
+13. Test your extension by setting the date range filter to month range and then reload your extension. Notice the range filter changes to a lower bound of one year ago, and an upper bound of today and the viz updates.
