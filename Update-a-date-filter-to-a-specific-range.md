@@ -31,10 +31,12 @@ open /Applications/Tableau\ Desktop\ <version>.app --args --remote-debugging-por
 ```
 
 ### Test your extension
-1. Download and open [DateRange.twbx](https://keshiarose.github.io/Hackathon-Projects/DateRange/DateRange.twbx) in the Desktop instance you just opened with the debugger. (File > Open, not double click)
+1. Download and open [DateRange.twbx](https://keshiarose.github.io/Hackathon-Projects/DateRange/DateRange.twbx) in the Desktop instance you just opened with the debugger. (File > Open, not just double click)
 2. Drag and drop a new "Extension" object (bottom left pane) to the bottom of your dashboard.
 3. Allow the extension to run.
 4. Confirm that you see "This is an extension!".
+5. Go back to Glitch and change "This is an extension!" to a different phrase.
+6. Reload your extension and make sure you see your phrase in Tableau.
 
 ### Start coding!
 1. In Glitch, go to your index.html file and before the `</head>` line, add a line to reference the Tableau Extensions API library:
@@ -48,12 +50,12 @@ tableau.extensions.initializeAsynch().then(() => {
 });
 ```
 
-### Wait! Let's learn to debug
+### Wait! Let's use the debugger
 1. In your browser, go to the [debugging homepage](http://localhost:8696) (`http://localhost:8696`).\
 _If you are using Desktop 2018.3 or lower please follow the instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging._
 2. Click on your extension in the browser (should be named "My Awesome Extension").
 3. If it's not already selected, click the "Console" tab at the top to open the console.
-4. Notice we're getting an error saying `Uncaught TypeError: tableau.extensions.initializeAsynch is not a function at script.js:1`. Looks like there is a typo in our call to initialize. remove the 'h' from the end of the function call initializeAsynch -> initializeAsync in script.js.
+4. Notice we're getting an error saying `Uncaught TypeError: tableau.extensions.initializeAsynch is not a function at script.js:1`. Looks like there is a typo in our call to initialize. Remove the 'h' from the end of the function call initializeAsynch -> initializeAsync in script.js.
 ```
 tableau.extensions.initializeAsync().then(() => {
   console.log('I have been initialized!!')
@@ -63,7 +65,15 @@ tableau.extensions.initializeAsync().then(() => {
 6. In your browser with the debugger, go to `http://localhost:8696` again and click on "My Awesome Extension". (Note you must reload the page, hitting back alone will not reset the console)
 7. You should now see the message "I have been initialized!!" in the console. Use this console to test and debug your extension as you work.
 
-### Updating a date range filter
+### Automatically set date range filter.
+Our goal in this section will be to set the date range filter to a lower bound of one year ago, and an upper bound of today.
 1. Make sure you have the latest data to work with by refreshing the extract. **Data** > **Historical AMZN Data** > **Extract** > **Refresh**\
-_Note: You may not see the latest data until you adjust the filter._
-2. 
+_Note: You will not see the latest data in the viz until you adjust the filter._
+2. Before we begin, familiarize yourself with the [Extensions API Reference](https://tableau.github.io/extensions-api/docs/index.html). All filter-setting functions stem from worksheet objects. We will be using [applyRangeFilterAsync()](https://tableau.github.io/extensions-api/docs/interfaces/worksheet.html#applyrangefilterasync) in this example to change the filter.
+3. Notice that applyRangeFilterAsync() takes two parameters:
+    * fieldName, which is a string.
+    * filterOptions, which is a [RangeFilterOptions](https://tableau.github.io/extensions-api/docs/interfaces/rangefilteroptions.html) object which takes a min, max and nullOption option.
+4. Since applyRangeFilterAsync() is a mehtod on a worksheet we first have to get a worksheet to call it on. After initializing we can get access to the dashboard by adding the following line into the .then() block: 
+```
+let dashboard = tableau.extensions.dashboardContent.dashboard;
+```
