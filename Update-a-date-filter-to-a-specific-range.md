@@ -72,8 +72,6 @@ _Note: You will not see the latest data in the viz until you adjust the filter._
 2. Before we begin, familiarize yourself with the [Extensions API Reference](https://tableau.github.io/extensions-api/docs/index.html). All filter-setting functions stem from worksheet objects. We will be using [applyRangeFilterAsync()](https://tableau.github.io/extensions-api/docs/interfaces/worksheet.html#applyrangefilterasync) in this example to change the filter.
 3. Notice that applyRangeFilterAsync() takes two parameters:
     * fieldName, which is a string.
-    * filterOptions, which is a [RangeFilterOptions](https://tableau.github.io/extensions-api/docs/interfaces/rangefilteroptions.html) object which takes a min, max and nullOption option.
-4. Since applyRangeFilterAsync() is a mehtod on a worksheet we first have to get a worksheet to call it on. After initializing we can get access to the dashboard by adding the following line into the .then() block: 
-```
-let dashboard = tableau.extensions.dashboardContent.dashboard;
-```
+    * filterOptions, which is a [RangeFilterOptions](https://tableau.github.io/extensions-api/docs/interfaces/rangefilteroptions.html) object which takes min, max and nullOption parameters.
+4. Since applyRangeFilterAsync() is a method on a worksheet we first have to get a worksheet to call it on. But to get the worksheet, first, we have to get the dashboard. After initializing we can get access to the dashboard by adding the following line into the .then() block replacing the console log: [`let dashboard = tableau.extensions.dashboardContent.dashboard;`](https://tableau.github.io/extensions-api/docs/index.html)
+5. Then from there we can get the desired worksheet by adding the following line next: `let selectedWorksheet = dashboard.worksheets.find(w => w.name === 'Historical Trend');`. Here we're using the [**find()**](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find) function to choose a specific worksheet. _Note: Try console logging **dashboard** and **worksheet** to see their structure._
