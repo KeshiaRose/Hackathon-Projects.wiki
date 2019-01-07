@@ -19,14 +19,14 @@ In this mini project, we will be utilizing Glitch as our text editor and hosting
 1. Exit Tableau if it is already running on your computer.
 2. Open a Command Prompt window.
 3. Start Tableau using the following command. Replace <version> with the version of Tableau you are using (for example, Tableau 2019.1).
-```
+```batch
 "C:\Program Files\Tableau\Tableau <version>\bin\tableau.exe" --remote-debugging-port=8696
 ```
 
 ###### Mac
 1. Open a Terminal window.
 2. Start Tableau using the following command. Replace <version> with the version of Tableau you are using (for example,2019.1.app).
-```
+```batch
 open /Applications/Tableau\ Desktop\ <version>.app --args --remote-debugging-port=8696
 ```
 
