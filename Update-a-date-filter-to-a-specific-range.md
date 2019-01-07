@@ -94,7 +94,7 @@ _Note: our new function takes two parameters of it's own, worksheet and fieldNam
 let today = new Date();
 let lastYear = new Date();
 lastYear.setFullYear(today.getFullYear()-1);
-``
+```
 9. Now that we have the two dates we need for our min and max parameters (nullOption is optional) we can use applyRangeFilterAsync(): `worksheet.applyRangeFilterAsync(fieldName, { min: lastYear, max: today});`
 10. At this point your script.js file should look something like this:
 ```
@@ -110,3 +110,4 @@ function updateFilterRange(worksheet, fieldName) {
     worksheet.applyRangeFilterAsync(fieldName, { min: lastYear, max: today});
 }
 ```
+11. 
