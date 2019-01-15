@@ -10,7 +10,7 @@ API: Extensions API\
 Difficulty: ⚫⚫⚪⚪\
 Requirements: Text editor, Web hosting or local web server
 
-### [Update a parameter to today's date](https://github.com/KeshiaRose/Hackathon-Projects/wiki/Update-a-parameter-to-today's-date)
+### [Refresh all data sources](https://github.com/KeshiaRose/Hackathon-Projects/wiki/Refresh-all-data-sources)
 API: Extensions API\
 Difficulty: ⚫⚫⚪⚪\
 Requirements: Text editor, Web hosting or local web server
