@@ -4,48 +4,55 @@ Requirements: Text editor, Web hosting or local web server
 
 This mini project will show you how to set up an extension that will let an end user refresh all data sources used in a dashboard at the same time. Extensions are a way to embed web applications into Tableau dashboards that allow you to extend the features or Tableau and integrate with other applications.
 
-
-
----------------------------
-
 ### Set up your environment
 In this mini project, we will be utilizing Glitch as our text editor and hosting service.
-1. Go to [glitch.com](https://glitch.com/) and click "New Project" and choose "hello-webpage".
-2. To keep your project and make all your projects easy to find later click "Sign In" to create an account.
-3. Click on the "Show live" link at the top to go to your project page.
-4. Copy the URL on that page, it should look something like: `https://lead-sofa.glitch.me/`.
-5. Download this empty [manifest file]( https://keshiarose.github.io/Hackathon-Projects/ParameterDate/MyAwesomeExtension.trex). Open it in a text editor like Visual Studio Code or Notepad. Change "YOUR URL HERE" to the URL you copied in the last step and save.
+1. Create your own copy of the starter project by [remixing it](https://glitch.com/edit/#!/remix/three-lamb). 
+2. To keep your project and make all your projects easy to find later click **Sign In** to create an account.
+3. Click on the **Show live** link at the top to go to your project page.
+4. Copy the URL on that page, it should look something like: `https://three-lamb.glitch.me/`.
+5. Close the live preview page and go back to the editor. Click on MyAwesomeExtension.trex to open it. Change `YOUR URL HERE` to the URL you copied in the last step.
+6. Download the MyAwesomeExtension.trex file by editing and pasting the below link into your browser window.
+`<YOUR URL HERE>/MyAwesomeExtension.trex`. The file should download into your downloads folder.
 
 ### Start Desktop in debug mode
 ###### Windows
 1. Exit Tableau if it is already running on your computer.
 2. Open a Command Prompt window.
 3. Start Tableau using the following command. Replace <version> with the version of Tableau you are using (for example, Tableau 2019.1).
-```
+```batch
 "C:\Program Files\Tableau\Tableau <version>\bin\tableau.exe" --remote-debugging-port=8696
 ```
-4. Download the ParameterToday workbook
-5. In your browser, go to the [debugging homepage](http://localhost:8696). (If you are using Desktop 2018.3 or lower please see instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging.
 
 ###### Mac
 1. Open a Terminal window.
 2. Start Tableau using the following command. Replace <version> with the version of Tableau you are using (for example,2019.1.app).
-```
+```batch
 open /Applications/Tableau\ Desktop\ <version>.app --args --remote-debugging-port=8696
 ```
-3. In your browser, go to the [debugging homepage](http://localhost:8696). (If you are using Desktop 2018.3 or lower please see instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging.
 
 ### Start coding!
-1. In the `<head>` of your index.html file add a line to reference the Tableau Extensions API library:
-```
+1. In Glitch, go to your index.html file and before the `</head>` line, add a line to reference the Tableau Extensions API library:
+```html
 <script src="https://cdn.jsdelivr.net/gh/tableau/extensions-api/lib/tableau-extensions-1.latest.js"></script>
 ```
-2. Delete the contents inside the <body> and </body> tags and replace it with this cute calendar emoji: 📅.
-3. Move to the script.js file on the left and delete all of its contents.
-4. The first step of any extension is to initialize. Add the following code to start the initialization:
-```
-tableau.extensions.initializeAsync().then(() => {
-    console.log('Initialized!');
+2. Next, go to the script.js file (which is already referenced in index.html) and add the following to initialize your extension:
+```javascript
+tableau.extensions.initializeAsynch().then(() => {
+  console.log('I have been initialized!!')
 });
 ```
-5. To check that 
+
+### Wait! Let's use the debugger
+1. In your browser, go to the [debugging homepage](http://localhost:8696) (`http://localhost:8696`).\
+_If you are using Desktop 2018.3 or lower please follow the instructions [here](https://tableau.github.io/extensions-api/docs/trex_debugging.html#download-the-chromium-browser) to download the Chromium browser for debugging._
+2. Click on your extension in the browser (should be named "My Awesome Extension").
+3. If it's not already selected, click the **Console** tab at the top to open the console.
+4. Notice we're getting an error saying `Uncaught TypeError: tableau.extensions.initializeAsynch is not a function at script.js:1`. Looks like there is a typo in our call to initialize. Remove the 'h' from the end of the function call initializeAsynch -> initializeAsync in script.js.
+```javascript
+tableau.extensions.initializeAsync().then(() => {
+  console.log('I have been initialized!!')
+});
+```
+5. Reload the extension in Tableau by clicking the down arrow on the extension zone and selecting **Reload** from the menu.
+6. In your browser with the debugger, go to `http://localhost:8696` again and click on **My Awesome Extension**. (Note you must reload the page, hitting back alone will not reset the console)
+7. You should now see the message "I have been initialized!!" in the console. Use this console to test and debug your extension as you work.
