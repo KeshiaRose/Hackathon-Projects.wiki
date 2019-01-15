@@ -138,3 +138,4 @@ Now that you know the basics of updating date range filters, try implementing th
 1. Add a filter for the closing price and automatically update it to a certain range.
 2. Set the filter to one week ago or one month ago.
 3. Add buttons that set the date to specific ranges, like YTD, last week etc.
+4. Use two parameters for the range.
