@@ -10,7 +10,7 @@ API: Extensions API\
 Difficulty: ⚫⚫⚪⚪\
 Requirements: Text editor, Web hosting or local web server
 
-### [Refresh all data sources](https://github.com/KeshiaRose/Hackathon-Projects/wiki/Refresh-all-data-sources)
+### [Refresh a data source](https://github.com/KeshiaRose/Hackathon-Projects/wiki/Refresh-a-data-source)
 API: Extensions API\
 Difficulty: ⚫⚫⚪⚪\
 Requirements: Text editor, Web hosting or local web server
