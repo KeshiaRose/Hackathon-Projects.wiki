@@ -66,4 +66,5 @@ tableau.extensions.initializeAsync().then(() => {
 6. In your browser with the debugger, go to `http://localhost:8696` again and click on **My Awesome Extension**. (Note you must reload the page, hitting back alone will not reset the console)
 7. You should now see the message "I have been initialized!!" in the console. Use this console to test and debug your extension as you work.
 
-###
+### Add the refresh button
+1. In your index.html file between the `<body>` tags, remove "This is an extension!" and add a [button](https://www.w3schools.com/tags/tag_button.asp) with an onClick event like this: `<button type="button" onclick="refresh()">Refresh All</button>`. We'll create the function in our script.js file later.
