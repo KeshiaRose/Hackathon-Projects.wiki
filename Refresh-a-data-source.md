@@ -2,7 +2,7 @@ API: Extensions API\
 Difficulty: ⚫⚫⚪⚪\
 Requirements: Text editor, Web hosting or local web server
 
-This mini project will show you how to set up an extension that will let an end user refresh all data sources used in a dashboard at the same time. Extensions are a way to embed web applications into Tableau dashboards that allow you to extend the features or Tableau and integrate with other applications.
+This mini project will show you how to set up an extension that will let an end user refresh a data source used in a dashboard at the same time. Extensions are a way to embed web applications into Tableau dashboards that allow you to extend the features or Tableau and integrate with other applications.
 
 ### Set up your environment
 In this mini project, we will be utilizing Glitch as our text editor and hosting service.
@@ -31,8 +31,8 @@ open /Applications/Tableau\ Desktop\ <version>.app --args --remote-debugging-por
 ```
 
 ### Test your extension
-1. Download the sample [Orders data set](https://keshiarose.github.io/Hackathon-Projects/RefreshAll/Orders.xlsx)
-and [RefreshAll.twb](https://keshiarose.github.io/Hackathon-Projects/RefreshAll/RefreshAll.twb). Open the workbook in the Desktop instance you just opened with the debugger. (File > Open, not just double click)
+1. Download the sample [Orders data set](https://keshiarose.github.io/Hackathon-Projects/Refresh/Orders.xlsx)
+and [Refresh.twb](https://keshiarose.github.io/Hackathon-Projects/Refresh/Refresh.twb). Open the workbook in the Desktop instance you just opened with the debugger. (File > Open, not just double click)
 2. Drag and drop a new **Extension** object (bottom left pane) to the bottom of your dashboard.
 3. Allow the extension to run.
 4. Confirm that you see "This is an extension!".
@@ -67,7 +67,7 @@ tableau.extensions.initializeAsync().then(() => {
 7. You should now see the message "I have been initialized!!" in the console. Use this console to test and debug your extension as you work.
 
 ### Add the refresh button
-Our goal in this section will be to refresh all data sources found when a button is clicked.
+Our goal in this section will be to refresh a data source when a button is clicked.
 1. Before we begin, familiarize yourself with the [Extensions API Reference](https://tableau.github.io/extensions-api/docs/index.html). We will be calling [refreshAsync()](https://tableau.github.io/extensions-api/docs/interfaces/datasource.html#refreshasync) on a data source.
-2. In your index.html file between the `<body>` tags, remove "This is an extension!" and add a [button](https://www.w3schools.com/tags/tag_button.asp) with an onClick event like this: `<button type="button" onclick="refresh()">Refresh All</button>`. We'll create the `refresh()` function in our script.js file later.
+2. In your index.html file between the `<body>` tags, remove "This is an extension!" and add a [button](https://www.w3schools.com/tags/tag_button.asp) with an onClick event like this: `<button type="button" onclick="refresh()">Refresh</button>`. We'll create the `refresh()` function in our script.js file later.
 2. 
