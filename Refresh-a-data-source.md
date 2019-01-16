@@ -70,18 +70,38 @@ tableau.extensions.initializeAsync().then(() => {
 Our goal in this section will be to refresh a data source when a button is clicked.
 1. Before we begin, familiarize yourself with the [Extensions API Reference](https://tableau.github.io/extensions-api/docs/index.html). We will be calling [refreshAsync()](https://tableau.github.io/extensions-api/docs/interfaces/datasource.html#refreshasync) on a data source.
 2. In your index.html file between the `<body>` tags, remove "This is an extension!" and add a [button](https://www.w3schools.com/tags/tag_button.asp) with an onClick event like this: `<button type="button" onclick="refresh()">Refresh</button>`. We'll create the `refresh()` function in our script.js file later.
-3. RefreshAsync() is a method that runs on a data source but first to get a data source we must get a worksheet. In order to get a worksheet, first, we have to get the dashboard. After initializing we can get access to the dashboard by adding the following line into the .then() block replacing the console log: [`let dashboard = tableau.extensions.dashboardContent.dashboard;`](https://tableau.github.io/extensions-api/docs/index.html)
+3. RefreshAsync() is a method that runs on a data source but first to get a data source we must get a worksheet. In order to get a worksheet, first, we have to get the dashboard. Add a new custom function after initialization and add the following to it: [`let dashboard = tableau.extensions.dashboardContent.dashboard;`](https://tableau.github.io/extensions-api/docs/index.html)
 4. Then from there, we can get the desired worksheet by adding the following line next: `let selectedWorksheet = dashboard.worksheets.find(w => w.name === 'Sales');`. Here we're using the [**find()**](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find) function to choose a specific worksheet. _Note: Try console logging **dashboard** and **worksheet** to see their structure._
 5. At this point your script.js file should look something like this:
 ```javascript
 tableau.extensions.initializeAsync().then(() => {
+  console.log('I have been initialized!!')
+});
+
+function refresh() {
     let dashboard = tableau.extensions.dashboardContent.dashboard;
     let selectedWorksheet = dashboard.worksheets.find(w => w.name === 'Sales');
-});
+}
 ```
-6. Next, we need to get the specific data source we want to refresh using [getDataSourcesAsync()](https://tableau.github.io/extensions-api/docs/interfaces/worksheet.html#getdatasourcesasync). GetDataSourcesAsync() is an asynchronous function which means code that is written right after will not wait for the data to return. To make sure we are waiting until the call is finished before moving on, we will be adding the next piece of code inside `.then()`. To get a much better explaination of asynchronous calls and promises check out [one](https://getstream.io/blog/javascript-promises-and-why-async-await-wins-the-battle/), [of](https://eloquentjavascript.net/11_async.html) [these](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/then).
+6. Next, we need to get the specific data source we want to refresh using [getDataSourcesAsync()](https://tableau.github.io/extensions-api/docs/interfaces/worksheet.html#getdatasourcesasync). GetDataSourcesAsync() is an asynchronous function which means code that is written right after will not wait for the data to return. To make sure we are waiting until the call is finished before moving on, we will be adding the next piece of code inside `.then()`. To get a much better explaination of asynchronous calls and promises check out [one](https://getstream.io/blog/javascript-promises-and-why-async-await-wins-the-battle/), [of](https://eloquentjavascript.net/11_async.html) [these](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/then). In the next lines of your function add the following:
 ```
 selectedWorksheet.getDataSourcesAsync().then(dataSources => {
     ...
 })
 ```
+7. Inside your `.then()` using find again, get the right data source: `let selectedDataSource = dataSources.find(ds => ds.name === 'Orders');`
+8. Your script.js file should now look like this:
+```
+tableau.extensions.initializeAsync().then(() => {
+  console.log('I have been initialized!!')
+});
+
+function refresh() {
+  let dashboard = tableau.extensions.dashboardContent.dashboard;
+  let selectedWorksheet = dashboard.worksheets.find(w => w.name === 'Sales');
+    selectedWorksheet.getDataSourcesAsync().then(dataSources => {
+    let selectedDataSource = dataSources.find(ds => ds.name === 'Orders');
+  })
+}
+```
+8. Now that we have the right data source we can 
