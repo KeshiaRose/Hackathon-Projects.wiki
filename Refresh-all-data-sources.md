@@ -30,6 +30,15 @@ In this mini project, we will be utilizing Glitch as our text editor and hosting
 open /Applications/Tableau\ Desktop\ <version>.app --args --remote-debugging-port=8696
 ```
 
+### Test your extension
+1. Download the sample [Orders data set](https://keshiarose.github.io/Hackathon-Projects/RefreshAll/Orders.xlsx)
+and [RefreshAll.twb](https://keshiarose.github.io/Hackathon-Projects/RefreshAll/RefreshAll.twb). Open the workbook in the Desktop instance you just opened with the debugger. (File > Open, not just double click)
+2. Drag and drop a new **Extension** object (bottom left pane) to the bottom of your dashboard.
+3. Allow the extension to run.
+4. Confirm that you see "This is an extension!".
+5. Go back to Glitch and change "This is an extension!" to a different phrase.
+6. Reload your extension and make sure you see your phrase in Tableau.
+
 ### Start coding!
 1. In Glitch, go to your index.html file and before the `</head>` line, add a line to reference the Tableau Extensions API library:
 ```html
@@ -56,3 +65,5 @@ tableau.extensions.initializeAsync().then(() => {
 5. Reload the extension in Tableau by clicking the down arrow on the extension zone and selecting **Reload** from the menu.
 6. In your browser with the debugger, go to `http://localhost:8696` again and click on **My Awesome Extension**. (Note you must reload the page, hitting back alone will not reset the console)
 7. You should now see the message "I have been initialized!!" in the console. Use this console to test and debug your extension as you work.
+
+###
