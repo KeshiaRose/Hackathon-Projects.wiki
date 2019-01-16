@@ -67,4 +67,7 @@ tableau.extensions.initializeAsync().then(() => {
 7. You should now see the message "I have been initialized!!" in the console. Use this console to test and debug your extension as you work.
 
 ### Add the refresh button
-1. In your index.html file between the `<body>` tags, remove "This is an extension!" and add a [button](https://www.w3schools.com/tags/tag_button.asp) with an onClick event like this: `<button type="button" onclick="refresh()">Refresh All</button>`. We'll create the function in our script.js file later.
+Our goal in this section will be to refresh all data sources found when a button is clicked.
+1. Before we begin, familiarize yourself with the [Extensions API Reference](https://tableau.github.io/extensions-api/docs/index.html). We will be calling [refreshAsync()](https://tableau.github.io/extensions-api/docs/interfaces/datasource.html#refreshasync) on a data source.
+2. In your index.html file between the `<body>` tags, remove "This is an extension!" and add a [button](https://www.w3schools.com/tags/tag_button.asp) with an onClick event like this: `<button type="button" onclick="refresh()">Refresh All</button>`. We'll create the `refresh()` function in our script.js file later.
+2. 
